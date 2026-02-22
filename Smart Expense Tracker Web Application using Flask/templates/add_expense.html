@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>➕ Add New Expense</h2>
+
+        <form method="post">
+
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" name="amount" placeholder="Enter amount" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Bills</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" name="description" placeholder="Optional note">
+            </div>
+
+            <button class="btn-primary" type="submit">Add Expense</button>
+        </form>
+
+        <br>
+        <a class="back-link" href="/dashboard">← Back to Dashboard</a>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+
+</body>
+</html>

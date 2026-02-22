@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <h2>💰 Expense Dashboard</h2>
+    <div>
+        <a class="nav-btn" href="/add">+ Add Expense</a>
+        <button onclick="toggleDarkMode()" class="nav-btn">🌙 Mode</button>
+        <a class="nav-btn logout" href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container-dashboard">
+
+    <!-- Filter Card -->
+    <div class="filter-card">
+        <form method="get" action="/dashboard" class="filter-form">
+            <input type="month" name="month" class="month-input">
+
+            <button type="submit" class="btn-primary" style="width:auto; padding:10px 18px;">
+                Filter
+            </button>
+
+            <a href="/dashboard" class="clear-btn">Clear</a>
+        </form>
+    </div>
+
+    <!-- Total Card -->
+    <div class="summary-card">
+        <h3>Total Spent</h3>
+        <p>₹{{ total }}</p>
+    </div>
+
+    <!-- 🤖 AI Advice Card -->
+    <div class="ai-card">
+        <h3>🤖 AI Spending Advice</h3>
+        <p>{{ advice }}</p>
+    </div>
+
+    <!-- 🚨 Budget Warning -->
+    {% if warning %}
+    <div class="warning-box">
+        {{ warning }}
+    </div>
+    {% endif %}
+
+    <!-- 🔮 Prediction -->
+    {% if prediction %}
+    <div class="prediction-box">
+        {{ prediction }}
+    </div>
+    {% endif %}
+
+    <!-- 📊 PIE CHART -->
+    {% if expenses %}
+    <div class="chart-card">
+        <h3>📊 Spending Analytics</h3>
+        <img src="{{ url_for('static', filename='chart.png') }}" class="chart-img">
+    </div>
+    {% endif %}
+
+    <!-- 📊 BAR CHART (ULTRA) -->
+    {% if bar_chart_exists %}
+    <div class="chart-card">
+        <h3>📈 Monthly Spending</h3>
+        <img src="{{ url_for('static', filename='bar_chart.png') }}" class="chart-img">
+    </div>
+    {% endif %}
+
+    <!-- Table -->
+    <div class="table-card">
+        <h3>Your Expenses</h3>
+
+        <table>
+            <tr>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for exp in expenses %}
+            <tr>
+                <td>₹{{ exp[2] }}</td>
+                <td>{{ exp[3] }}</td>
+                <td>{{ exp[4] }}</td>
+                <td>{{ exp[5] }}</td>
+                <td>
+                    <a class="nav-btn" href="/edit/{{ exp[0] }}">Edit</a>
+                    |
+                    <a class="delete-btn" href="/delete/{{ exp[0] }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+<!-- Dark Mode Script -->
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+
+</body>
+</html>

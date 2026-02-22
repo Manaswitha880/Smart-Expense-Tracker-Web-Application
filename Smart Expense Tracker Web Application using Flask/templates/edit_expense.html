@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>✏️ Edit Expense</h2>
+
+        <form method="post">
+            <div class="form-group">
+                <label>Amount</label>
+                <input type="number" name="amount" value="{{ expense[2] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category" required>
+                    <option {% if expense[3]=='Food' %}selected{% endif %}>Food</option>
+                    <option {% if expense[3]=='Travel' %}selected{% endif %}>Travel</option>
+                    <option {% if expense[3]=='Shopping' %}selected{% endif %}>Shopping</option>
+                    <option {% if expense[3]=='Bills' %}selected{% endif %}>Bills</option>
+                    <option {% if expense[3]=='Other' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" name="description" value="{{ expense[4] }}">
+            </div>
+
+            <button class="btn-primary">Update Expense</button>
+        </form>
+
+        <br>
+        <a class="back-link" href="/dashboard">⬅ Back to Dashboard</a>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+</html>

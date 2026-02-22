@@ -1,0 +1,316 @@
+/* ---------- GLOBAL ---------- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+h2 {
+    color: #333;
+    margin-top: 30px;
+}
+
+a {
+    text-decoration: none;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* ---------- GENERIC FORM (LOGIN/REGISTER ONLY) ---------- */
+.form-box {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.form-box input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4CAF50, #2e7d32);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* ---------- TABLE ---------- */
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+}
+
+/* ---------- MODERN CARD UI ---------- */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.back-link {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* ---------- DASHBOARD ---------- */
+.top-bar {
+    background: #2e7d32;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: white;
+    color: #2e7d32;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-left: 10px;
+    display: inline-block;
+}
+
+.logout {
+    background: #ff5252;
+    color: white;
+}
+
+.container-dashboard {
+    padding: 30px;
+}
+
+/* ---------- SUMMARY CARD ---------- */
+.summary-card {
+    background: linear-gradient(135deg, #4CAF50, #2e7d32);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 250px;
+    margin: 20px auto;
+    text-align: center;
+    font-size: 22px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* ---------- TABLE CARD ---------- */
+.table-card {
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    width: 90%;
+    overflow-x: auto;
+}
+
+/* ---------- DELETE BUTTON ---------- */
+.delete-btn {
+    color: #ff5252;
+    font-weight: bold;
+}
+
+/* ---------- FILTER CARD ---------- */
+.filter-card {
+    background: white;
+    padding: 20px;
+    width: fit-content;
+    max-width: 90%;
+    margin: 25px auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.filter-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.month-input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    min-width: 150px;
+}
+
+.clear-btn {
+    color: #2e7d32;
+    font-weight: bold;
+    padding: 10px 6px;
+}
+
+/* ---------- CHART CARD ---------- */
+.chart-card {
+    text-align: center;
+    margin: 25px;
+}
+
+/* ---------- MOBILE RESPONSIVE ---------- */
+@media (max-width: 600px) {
+    .summary-card {
+        width: 90%;
+    }
+
+    .table-card {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .nav-btn {
+        margin-top: 8px;
+    }
+
+    .top-bar {
+        text-align: center;
+        gap: 10px;
+    }
+}
+/* ---------- DARK MODE ---------- */
+
+.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+.dark-mode .card,
+.dark-mode .table-card,
+.dark-mode .filter-card,
+.dark-mode .form-box {
+    background: #1e1e1e;
+    color: white;
+}
+
+.dark-mode table {
+    background: #1e1e1e;
+}
+
+.dark-mode th {
+    background: #2e7d32;
+}
+
+.dark-mode td {
+    border-color: #333;
+}
+
+.dark-mode .summary-card {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+}
+
+.dark-mode .top-bar {
+    background: #1b5e20;
+}
+/* ---------- AI CARD ---------- */
+.ai-card {
+    background: linear-gradient(135deg, #2196f3, #1565c0);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 320px;
+    margin: 20px auto;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.ai-card {
+    background: linear-gradient(135deg, #2196f3, #1565c0);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 320px;
+    margin: 20px auto;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.warning-box {
+    background: #ffe6e6;
+    color: #cc0000;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.prediction-box {
+    background: #e6f2ff;
+    color: #004080;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+}
